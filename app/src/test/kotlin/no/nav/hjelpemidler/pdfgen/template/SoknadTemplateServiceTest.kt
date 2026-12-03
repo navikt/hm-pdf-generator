@@ -36,7 +36,7 @@ class SoknadTemplateServiceTest {
         document.select("#header .title").text() shouldBe "Søknad om hjelpemidler"
         document.select("tr").single { it.selectFirst("td")?.text() == "Leveringsadresse" }
             .text() shouldBe "Leveringsadresse Folkeregistrert adresse: Testveien 1, 0001 Teststed"
-        html shouldContain "background: #DADE99"
+        html shouldContain "background: #dcf7e2"
     }
 
     @Test
