@@ -16,11 +16,12 @@
         <meta name="description" content="Søknad om hjelpemidler" />
     {{/eq}}
     {{> partials/style}}
+    {{> partials/behovsmelding-style}}
 </head>
 
 <body>
     <div id="header">
-        <img class="navlogo" src="{{ image "Navlogo.png" }}" alt="" />
+        <div class="navlogo">{{> nav-logo}}</div>
         {{#eq type "BYTTE"}}
         <h1 class="title">Bytte av hjelpemidler</h1>
         {{/eq}}
@@ -30,6 +31,7 @@
         {{#eq type "SØKNAD"}}
         <h1 class="title">Søknad om hjelpemidler</h1>
         {{/eq}}
+        <p class="received-date">Mottatt dato: {{iso_to_date innsendingsdato}}</p>
     </div>
     <div class="container">
 
@@ -69,18 +71,7 @@
                 </div>
                 {{/eq}}
 
-                <div class="contentBlock">
-                    <table>
-                        <tr>
-                            <td style="vertical-align: baseline">
-                                <h2 class="typo-systemtittel">Hjelpemiddelbruker</h2>
-                            </td>
-                            <td style="vertical-align: baseline" class="alignRight fixedWidthLabel">
-                                <p class="typo-normal">Mottatt dato: {{iso_to_date innsendingsdato}}</p>
-                            </td>
-                        </tr>
-                    </table>
-                </div>
+                <h2 class="typo-systemtittel">Hjelpemiddelbruker</h2>
 
                 <div class="contentBlock">
                     <table>
@@ -140,9 +131,7 @@
 
             {{#unless kunTilskuddRimeligeHjelpemidler}}
             <div class="contentBlock">
-                <div class="contentBlock">
-                    <h2 class="typo-systemtittel">Utlevering</h2>
-                </div>
+                <h2 class="typo-systemtittel">Utlevering</h2>
                 <div class="contentBlock">
                     <table>
                         {{#if levering.hast}}
@@ -296,21 +285,27 @@
             {{/unless}}
 
 
-            <div class="contentBlock">
-                <h2 class="typo-systemtittel">Hjelpemidler og tilbehør</h2>
-            </div>
+            <h2 class="typo-systemtittel">Hjelpemidler og tilbehør</h2>
 
             {{# each hjelpemidler.hjelpemidler~}}
-            <div class="contentBlock">
-                <table>
+            <div class="contentBlock product-block">
+                <table class="product-heading">
                     <tr>
                         <td colspan="3">
-                            <p class="typo-etikett-liten" style="text-transform: uppercase">{{produkt.iso8Tittel}}</p>
+                            <p class="typo-etikett-liten">{{produkt.iso8Tittel}}</p>
                         </td>
                     </tr>
                     <tr>
                         <td colspan="3">
                             <p class="typo-etikett-liten" style="text-transform: none">{{produkt.delkontrakttittel}}</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">
+                            <div class="chip {{#eq produkt.rangering "1"}}rank1{{/eq}} {{#eq produkt.rangering "2"}}rank2{{/eq}}">
+                                <p class="typo-element">Rangering</p>
+                                <p class="typo-normal">{{produkt.rangering}}</p>
+                            </div>
                         </td>
                     </tr>
                     <tr>
@@ -322,14 +317,6 @@
                         </td>
                         <td class="alignRight fixedWidthLabel">
                             <p class="typo-normal">{{antall}} stk.</p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td colspan="3">
-                            <div class="chip {{#eq produkt.rangering "1"}}rank1{{/eq}}">
-                                <p class="typo-element">Rangering</p>
-                                <p class="typo-normal">{{produkt.rangering}}</p>
-                            </div>
                         </td>
                     </tr>
                     
@@ -346,7 +333,7 @@
                         </td>
                     </tr>
                     {{# each tilbehør as |tlbhr|~}}
-                    <tr>
+                    <tr class="accessory-row">
                         <td style="padding-top: 4px; padding-bottom: 8px; width: 5em">
                             <p class="typo-etikett-liten-no-text-transform">{{tlbhr.hmsArtNr}}</p>
                         </td>
@@ -515,7 +502,7 @@
             {{/each}}
 
             {{# each hjelpemidler.produktkategorier as |pk|~}}
-            <div class="contentBlock">
+            <div class="contentBlock product-block">
                 <table>
                     <tr>
                         <td colspan="3">
@@ -770,13 +757,11 @@
             {{#if hjelpemidler.tilbehør}}
                 {{#gt hjelpemidler.tilbehør.length 0}}
                     <hr />
-                    <div class="contentBlock">
-                        <h3 class="typo-undertittel">Tilbehør</h3>
-                    </div>
+                    <h3 class="typo-undertittel">Tilbehør</h3>
                 {{/gt}}
 
                 {{# each hjelpemidler.tilbehør~}}
-                <div class="contentBlock">
+                <div class="contentBlock product-block">
                     <table>
                         <tr>
                             <td style="width: 5em">
@@ -927,13 +912,9 @@
             </div>
             {{/if}}
 
+            <h2 class="typo-systemtittel">Hjelpemiddelformidler og oppfølging</h2>
             <div class="contentBlock">
-                <h2 class="typo-systemtittel">Hjelpemiddelformidler og oppfølging</h2>
-            </div>
-            <div class="contentBlock">
-                <div class="contentBlock">
-                    <h2 class="typo-undertittel">Hjelpemiddelformidler</h2>
-                </div>
+                <h2 class="typo-undertittel">Hjelpemiddelformidler</h2>
                 <div class="contentBlock">
                     <table>
                         <tr>
@@ -997,9 +978,7 @@
             </div>
             {{#if levering.oppfølgingsansvarlig}}
             <div class="contentBlock">
-                <div class="contentBlock">
-                    <h2 class="typo-undertittel">Oppfølgings- og opplæringsansvarlig</h2>
-                </div>
+                <h2 class="typo-undertittel">Oppfølgings- og opplæringsansvarlig</h2>
                 <div class="contentBlock">
                     {{#eq levering.oppfølgingsansvarlig "HJELPEMIDDELFORMIDLER"}}
                     <table>
@@ -1100,9 +1079,7 @@
             <hr />
             <div class="innerContentBlock">
                 {{#eq bruker.signaturtype "FULLMAKT"}}
-                <div class="contentBlock">
-                    <h2 class="typo-systemtittel">Fullmakt og vilkår</h2>
-                </div>
+                <h2 class="typo-systemtittel">Fullmakt og vilkår</h2>
                 <div class="contentBlock">
                     <p class="typo-element">Fullmakt til å søke på vegne av {{bruker.navn.fornavn}} {{bruker.navn.etternavn}}</p>
                     <ul>
@@ -1150,9 +1127,7 @@
                 </div>
                 {{/eq}}
                 {{#eq bruker.signaturtype "BRUKER_BEKREFTER"}}
-                <div class="contentBlock">
-                    <h2 class="typo-systemtittel">Vilkår</h2>
-                </div>
+                <h2 class="typo-systemtittel">Vilkår</h2>
                 {{/eq}}
                 <div class="contentBlock">
                     <p class="typo-element">
@@ -1174,18 +1149,13 @@
                     </ul>
                 </div>
                 <div class="contentBlock">
-                    <p class="typo-element">Informasjon om rettigheter og plikter</p>
+                    <h2 class="typo-systemtittel">Informasjon om rettigheter og plikter</h2>
                     <p class="typo-normal">På nav.no kan du lese om hjelpemiddelmottakeres rettigheter og plikter og hvordan Nav behandler personopplysninger. På lovdata.no kan du lese om hvilke vilkår som må være oppfylt for å få rett til hjelpemidler i folketrygdloven §10-5, §10-6 og §10-7.</p>
                 </div>
             </div>
         </div>
 
     </div>
-    <div id="footer">
-        <span class="soknadsid">{{id}}</span>
-        <span class="sidetall">side <span id="pagenumber"></span> av <span id="pagecount"></span></span>
-    </div>
-
 </body>
 
 </html>

@@ -1,0 +1,233 @@
+{
+  "id": "00000000-0000-0000-0000-000000000003",
+  "type": "SØKNAD",
+  "innsendingsdato": "2026-11-24",
+  "prioritet": "NORMAL",
+  "kunTilskuddRimeligeHjelpemidler": false,
+  "innsender": {
+    "rolle": "FORMIDLER"
+  },
+  "bruker": {
+    "navn": {"fornavn": "Test", "etternavn": "Testesen"},
+    "fnr": "26848497710",
+    "telefon": "00000000",
+    "brukernummer": "1234567",
+    "veiadresse": {"adresse": "Testveien 1", "postnummer": "0001", "poststed": "Teststed"},
+    "kilde": "PDL",
+    "signaturtype": "FULLMAKT"
+  },
+  "saksbehandlingvarsel": [],
+  "levering": {
+    "utleveringsmåte": "FOLKEREGISTRERT_ADRESSE",
+    "utleveringKontaktperson": "HJELPEMIDDELBRUKER",
+    "utleveringMerknad": "Ring kontaktpersonen før levering. Hjelpemidlene skal leveres ved hovedinngangen, der det er trinnfri adkomst. Avtal et tidspunkt slik at formidler kan være til stede og kontrollere at hjelpemidlene passer. Emballasje og bruksanvisninger skal følge med leveransen.",
+    "hjelpemiddelformidler": {
+      "navn": {"fornavn": "Kari", "etternavn": "Testformidler"},
+      "arbeidssted": "Testkommunen, avdeling for rehabilitering",
+      "stilling": "Ergoterapeut",
+      "adresse": {"adresse": "Kontorveien 2", "postnummer": "0002", "poststed": "Teststed"},
+      "telefon": "00000001",
+      "epost": "formidler@example.invalid",
+      "treffesEnklest": "Mandag og torsdag mellom klokken 09 og 14. Legg igjen beskjed ved opptatt."
+    },
+    "oppfølgingsansvarlig": "ANNEN_OPPFØLGINGSANSVARLIG",
+    "annenOppfølgingsansvarlig": {
+      "navn": {"fornavn": "Ola", "etternavn": "Testansvarlig"},
+      "arbeidssted": "Testkommunen, hjemmetjenesten",
+      "stilling": "Fysioterapeut",
+      "telefon": "00000002",
+      "epost": "oppfolging@example.invalid",
+      "ansvarFor": "Tilpasning av sittehøyde, opplæring i trygg bruk av krykker og gjennomgang av terskelovergangene. Følger opp etter to og seks uker, sammen med personen og hjemmetjenesten. Formidler kontaktes dersom hjelpemidlene ikke fungerer som forventet.",
+      "erGjortOppmerksomPåOpplæringsansvar": true
+    }
+  },
+  "hjelpemidler": {
+    "totaltAntall": 9,
+    "hjelpemidler": [
+      {
+        "produkt": {
+          "hmsArtNr": "100001",
+          "artikkelnavn": "Testkrakk med regulerbar sittehøyde",
+          "iso8Tittel": "Dusjkrakker",
+          "delkontrakttittel": "Delkontrakt 8: Dusjkrakker",
+          "rangering": "1"
+        },
+        "antall": 1,
+        "tilbehør": [],
+        "saksbehandlingvarsel": [],
+        "opplysninger": [
+          {
+            "ledetekst": {"nb": "Kommentar"},
+            "innholdstype": "TEKST",
+            "innhold": [{
+              "fritekst": "Personen har behov for å sitte under dusjing og ved påkledning på badet. Den eksisterende løsningen gir ikke tilstrekkelig støtte, og det er vanskelig å reise seg uten å belaste armene. Krakken er prøvd ut på badet sammen med ergoterapeut. Den står støtt på gulvet og kan flyttes uten å komme i konflikt med dusjdørene. Sittehøyden skal stilles inn ved levering, og personen skal få opplæring i hvordan høyden kontrolleres før bruk. Det er også behov for å gå gjennom renhold og plassering av krakken når dusjen ikke er i bruk."
+            }]
+          },
+          {
+            "ledetekst": {"nb": "Bruksarena"},
+            "innholdstype": "TEKST",
+            "innhold": [{"fritekst": "I eget hjem, på badet i første etasje."}]
+          },
+          {
+            "ledetekst": {"nb": "Tilpasning og mål"},
+            "innholdstype": "NØKKEL_VERDI",
+            "innhold": [
+              {"ledetekst": {"nb": "Sittehøyde"}, "fritekst": "48 cm etter utprøving."},
+              {"ledetekst": {"nb": "Tilgjengelig bredde"}, "fritekst": "75 cm mellom dusjveggen og servanten."}
+            ]
+          }
+        ]
+      },
+      {
+        "produkt": {
+          "hmsArtNr": "100002",
+          "artikkelnavn": "Testkrykke med anatomisk grep",
+          "iso8Tittel": "Albuekrykker",
+          "delkontrakttittel": "Delkontrakt 17: Krykker til voksne",
+          "rangering": "1"
+        },
+        "antall": 1,
+        "saksbehandlingvarsel": [],
+        "tilbehør": [
+          {
+            "hmsArtNr": "200001",
+            "navn": "Ispigg til testkrykke",
+            "antall": 1,
+            "opplysninger": [],
+            "saksbehandlingvarsel": [],
+            "fritakFraBegrunnelseÅrsak": "ER_PÅ_BESTILLINGSORDNING"
+          },
+          {
+            "hmsArtNr": "200002",
+            "navn": "Polstret håndtak til testkrykke",
+            "antall": 1,
+            "opplysninger": [],
+            "saksbehandlingvarsel": [],
+            "begrunnelse": "Personen får smerter i hendene ved langvarig bruk. Det polstrede håndtaket er prøvd ut og gir bedre støtte, slik at personen kan avlaste benet uten å miste grepet. Tilbehøret skal monteres før hjelpemiddelet leveres."
+          }
+        ],
+        "opplysninger": [
+          {
+            "ledetekst": {"nb": "Utlevering"},
+            "innholdstype": "TEKST",
+            "innhold": [{"fritekst": "Utlevert fra fremskutt lager for utprøving. Endelig tilpasning gjøres ved levering."}]
+          },
+          {
+            "ledetekst": {"nb": "Bruksarena"},
+            "innholdstype": "TEKST",
+            "innhold": [{"fritekst": "I eget hjem og på korte turer i nærmiljøet."}]
+          },
+          {
+            "ledetekst": {"nb": "Opplæring"},
+            "innholdstype": "LISTE",
+            "innhold": [
+              {"fritekst": "Kontrollere at høydeinnstillingen er låst før bruk."},
+              {"fritekst": "Bruke krykken ved forflytning mellom stol, seng og bad."},
+              {"fritekst": "Vise hvordan ispiggen slås inn før personen går innendørs."}
+            ]
+          }
+        ]
+      },
+      {
+        "produkt": {
+          "hmsArtNr": "100003",
+          "artikkelnavn": "Testterskel, tredelt overgang",
+          "iso8Tittel": "Terskeleliminatorer",
+          "delkontrakttittel": "Delkontrakt 2: Terskeleliminatorer for mindre nivåforskjeller innendørs",
+          "rangering": "2"
+        },
+        "antall": 3,
+        "tilbehør": [],
+        "saksbehandlingvarsel": [],
+        "opplysninger": [
+          {
+            "ledetekst": {"nb": "Utlevering"},
+            "innholdstype": "TEKST",
+            "innhold": [{"fritekst": "Tilpasses tersklene mellom gang, stue og soverom."}]
+          },
+          {
+            "ledetekst": {"nb": "Begrunnelse for lavere rangering"},
+            "innholdstype": "TEKST",
+            "innhold": [{
+              "fritekst": "Det høyere rangerte produktet ble prøvd ut i boligen, men kunne ikke plasseres slik at dørene kunne åpnes og lukkes på en trygg måte. Personen trenger en løsning som ligger støtt når krykken settes ned på overgangen. Den tredelte overgangen kan tilpasses bredden på døråpningen og gir tilstrekkelig plass til å snu. Hjelpemiddelet er vurdert sammen med lokal tekniker, som har målt alle tre tersklene. Teknikeren bekrefter at løsningen kan monteres uten å hindre dørfunksjonen. Etter montering skal det kontrolleres at overgangen ikke forskyver seg ved vanlig bruk."
+            }]
+          },
+          {
+            "ledetekst": {"nb": "Bruksarena"},
+            "innholdstype": "TEKST",
+            "innhold": [{"fritekst": "I eget hjem, ved de tre døråpningene personen bruker daglig."}]
+          },
+          {
+            "ledetekst": {"nb": "Begrunnelse for antall"},
+            "innholdstype": "TEKST",
+            "innhold": [{
+              "fritekst": "Det er behov for tre overganger for å sikre en sammenhengende gangvei mellom soverom, bad og stue. Personen kan ikke flytte overgangen mellom rommene selv. En enkelt overgang vil derfor ikke dekke behovet. Alle tre skal monteres samtidig, slik at personen kan bruke de nødvendige rommene uten hjelp til å flytte utstyret."
+            }]
+          }
+        ]
+      }
+    ],
+    "produktkategorier": [],
+    "tilbehør": [
+      {
+        "hmsArtNr": "300001",
+        "navn": "Armlene til eksisterende arbeidsstol",
+        "antall": 1,
+        "saksbehandlingvarsel": [],
+        "opplysninger": [
+          {
+            "ledetekst": {"nb": "Skal brukes med"},
+            "innholdstype": "TEKST",
+            "innhold": [{"fritekst": "Et allerede utlånt hjelpemiddel: arbeidsstol med regulerbar sittehøyde."}]
+          },
+          {
+            "ledetekst": {"nb": "Begrunnelse"},
+            "innholdstype": "TEKST",
+            "innhold": [{
+              "fritekst": "Personen trenger støtte for armen under matlaging og andre aktiviteter ved kjøkkenbenken. Det eksisterende armlenet gir ikke tilstrekkelig avlastning og kommer i veien når personen skal sette seg. Det nye armlenet kan tilpasses høyden på benken og gir støtte gjennom hele aktiviteten. Tilbehøret er vurdert sammen med den eksisterende stolen, slik at innstillingene fortsatt kan brukes som før. Personen skal få veiledning i hvordan armlenet svinges til siden før inn- og utstigning."
+            }]
+          }
+        ]
+      },
+      {
+        "hmsArtNr": "300002",
+        "navn": "Benstøtte til eksisterende arbeidsstol",
+        "antall": 1,
+        "saksbehandlingvarsel": [
+          {"type": "INFO", "tekst": {"nb": "Tilbehøret er ikke på avtale med Nav. Saksbehandler vil vurdere om det er behov for mer informasjon i saken."}}
+        ],
+        "opplysninger": [
+          {
+            "ledetekst": {"nb": "Skal brukes med"},
+            "innholdstype": "TEKST",
+            "innhold": [{"fritekst": "Et allerede utlånt hjelpemiddel: samme arbeidsstol som armlenet."}]
+          },
+          {
+            "ledetekst": {"nb": "Begrunnelse"},
+            "innholdstype": "TEKST",
+            "innhold": [{
+              "fritekst": "Benstøtten skal gi stabil understøttelse når personen sitter med stolen i høy arbeidsstilling. Under utprøvingen var det vanskelig å holde føttene i ro med dagens løsning. Det førte til at personen måtte avslutte aktiviteten tidligere enn planlagt. Benstøtten skal stilles inn sammen med sittehøyden og kontrolleres ved første oppfølgingsbesøk. Formidler har avtalt å evaluere om løsningen gir bedre utholdenhet ved daglige aktiviteter."
+            }]
+          }
+        ],
+        "fritakFraBegrunnelseÅrsak": "ER_PÅ_BESTILLINGSORDNING"
+      }
+    ]
+  },
+  "brukersituasjon": {
+    "funksjonsbeskrivelse": {
+      "innbyggersVarigeFunksjonsnedsettelse": ["ALDERDOMSSVEKKELSE"],
+      "beskrivelse": "Dette er en oppdiktet testsak for å kontrollere utseendet på et dokument med mye innhold. Personen har redusert utholdenhet og trenger støtte ved forflytning mellom rommene i boligen. Det er særlig krevende å stå over tid ved dusjing, påkledning og matlaging. Personen ønsker å gjennomføre disse aktivitetene mest mulig selvstendig, men trenger pauser og mulighet for å sitte.\n\nBoligen har flere terskler, og personen må kunne passere dem uten å løfte hjelpemiddelet. Det er gjennomført et hjemmebesøk med kartlegging av gangveier, arbeidsflater og plassforhold på badet. Hjelpemidlene er valgt for å fungere sammen i disse omgivelsene. Det er viktig at plasseringen ikke hindrer andre som bruker boligen, og at personen fortsatt kommer frem til seng, bad og kjøkken.\n\nOppfølgingen skal omfatte både innstilling av hjelpemidlene og praktisk trening i daglige aktiviteter. Ved første besøk skal personen få prøve hele gangveien mellom de aktuelle rommene. Ved senere besøk skal formidler og hjemmetjenesten vurdere om personen fortsatt har behov for hjelp til noen av aktivitetene. Eventuelle problemer med plassering, støtte eller betjening skal dokumenteres før løsningen vurderes på nytt."
+    },
+    "vilkår": [
+      {"tekst": {"nb": "Personen har vesentlig og varig nedsatt funksjonsevne. Dette er vurdert ved kartlegging og utprøving i hjemmet."}},
+      {"tekst": {"nb": "Hjelpemidlene er nødvendige for å gjennomføre daglige aktiviteter og forflytning mellom rom i boligen."}},
+      {"tekst": {"nb": "Hjelpemidlene er egnet til å avhjelpe personens funksjonsnedsettelse, og personen har fått prøve de aktuelle løsningene."}},
+      {"tekst": {"nb": "Behovet kan ikke dekkes med vanlige produkter eller ved å endre organiseringen av aktivitetene alene."}}
+    ]
+  },
+  "vedlegg": [
+    {"navn": "utprovingsrapport-testsak.pdf"},
+    {"navn": "maal-og-plassforhold-testsak.pdf"}
+  ]
+}
