@@ -5,6 +5,10 @@ import ch.qos.logback.classic.Logger
 import ch.qos.logback.classic.LoggerContext
 import ch.qos.logback.classic.turbo.TurboFilter
 import ch.qos.logback.core.spi.FilterReply
+import io.kotest.assertions.withClue
+import io.kotest.matchers.doubles.shouldBeGreaterThanOrEqual
+import io.kotest.matchers.doubles.shouldBeLessThanOrEqual
+import io.kotest.matchers.ints.shouldBeGreaterThan
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import io.ktor.client.call.body
@@ -21,9 +25,13 @@ import io.ktor.http.contentType
 import io.ktor.http.withCharset
 import io.ktor.server.testing.testApplication
 import no.nav.hjelpemidler.pdfgen.main
+import no.nav.hjelpemidler.pdfgen.template.SoknadTemplateService
 import no.nav.hjelpemidler.serialization.jackson.jsonMapper
 import org.apache.pdfbox.Loader
+import org.apache.pdfbox.pdmodel.PDDocument
 import org.apache.pdfbox.text.PDFTextStripper
+import org.apache.pdfbox.text.TextPosition
+import org.jsoup.Jsoup
 import org.slf4j.LoggerFactory
 import org.slf4j.Marker
 import tools.jackson.module.kotlin.readValue
@@ -155,7 +163,7 @@ class PdfApiTest {
         for ((fixture, expectedPages, expectedText) in listOf(
             Triple(
                 "behovsmelding",
-                4,
+                5,
                 listOf(
                     "Søknad om hjelpemidler",
                     "Leveringsadresse Folkeregistrert adresse: Testveien 1, 0001 Teststed",
@@ -213,11 +221,68 @@ class PdfApiTest {
             Loader.loadPDF(bytes).use { pdf ->
                 pdf.numberOfPages shouldBe expectedPages
                 pdf.documentCatalog.language shouldBe "nb"
-                val text = PDFTextStripper().getText(pdf).replace(Regex("\\s+"), " ")
+                val text = tekstInnenforMarger(pdf, fixture)
                 if (fixture != "barnebrille") text shouldContain "24.11.2026"
                 for (expected in expectedText) {
                     text shouldContain expected
                 }
+                for (page in 1..expectedPages) {
+                    val pageText = PDFTextStripper().apply {
+                        startPage = page
+                        endPage = page
+                    }.getText(pdf).replace(Regex("\\s+"), " ")
+                    pageText shouldContain "side $page av $expectedPages"
+                    if (fixture != "barnebrille") {
+                        pageText shouldContain data(fixture).getValue("id").toString()
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun `Skal lage en innholdsrik søknad for PDF`() = testApplication {
+        application { main() }
+        val fixture = "behovsmelding-utvidet"
+        val templateService = SoknadTemplateService()
+        val document = Jsoup.parse(templateService.html("innsenderbehovsmelding", data(fixture)))
+        val ordinary = Jsoup.parse(templateService.html("innsenderbehovsmelding", data("behovsmelding")))
+        document.body().text().length shouldBeGreaterThan ordinary.body().text().length
+
+        val response = client.post("/api/behovsmelding") {
+            contentType(ContentType.Application.Json)
+            setBody(json(fixture))
+        }
+        response.status shouldBe HttpStatusCode.OK
+        response.contentType() shouldBe ContentType.Application.Pdf
+        val bytes = response.body<ByteArray>()
+        File("build/test-results/pdfs").apply { mkdirs() }
+            .resolve("soknad-$fixture.pdf").writeBytes(bytes)
+
+        Loader.loadPDF(bytes).use { pdf ->
+            pdf.numberOfPages shouldBe 6
+            pdf.documentCatalog.language shouldBe "nb"
+            val id = data(fixture).getValue("id").toString()
+            val text = tekstInnenforMarger(pdf, fixture)
+                .replace(Regex("side \\d+ av \\d+"), "")
+                .replace(id, "")
+                .replace(Regex("\\s+"), " ")
+            val elements = document.select("body p, body h1, body h2, body h3")
+                .flatMap { it.getAllElements() }.distinct()
+            for (element in elements) {
+                val expected = element.ownText().replace(Regex("\\s+"), " ").trim()
+                if (expected.isNotEmpty()) {
+                    text shouldContain expected
+                }
+            }
+            text shouldContain "Totalt: 9 stk. inkl. tilbehør"
+            for (page in 1..pdf.numberOfPages) {
+                val pageText = PDFTextStripper().apply {
+                    startPage = page
+                    endPage = page
+                }.getText(pdf).replace(Regex("\\s+"), " ")
+                pageText shouldContain id
+                pageText shouldContain "side $page av ${pdf.numberOfPages}"
             }
         }
     }
@@ -293,6 +358,19 @@ class PdfApiTest {
             filter.stop()
         }
     }
+
+    private fun tekstInnenforMarger(pdf: PDDocument, fixture: String): String =
+        object : PDFTextStripper() {
+            override fun processTextPosition(text: TextPosition) {
+                if (text.unicode.isNotBlank()) {
+                    withClue("$fixture, page $currentPageNo, character '${text.unicode}'") {
+                        text.xDirAdj.toDouble() shouldBeGreaterThanOrEqual 63.0
+                        text.endX.toDouble() shouldBeLessThanOrEqual pdf.getPage(currentPageNo - 1).mediaBox.width - 63.0
+                    }
+                }
+                super.processTextPosition(text)
+            }
+        }.getText(pdf).replace(Regex("\\s+"), " ")
 
     private fun data(name: String): Map<String, Any?> = jsonMapper.readValue(json(name))
 
