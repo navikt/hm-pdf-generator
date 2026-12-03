@@ -4,6 +4,7 @@ import com.github.jknack.handlebars.Context
 import com.github.jknack.handlebars.Handlebars
 import com.github.jknack.handlebars.Helper
 import com.github.jknack.handlebars.io.ClassPathTemplateLoader
+import com.github.jknack.handlebars.io.CompositeTemplateLoader
 import no.nav.hjelpemidler.pdfgen.pdf.inputStream
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -24,7 +25,12 @@ class SoknadTemplateService {
         val bytes = javaClass.inputStream("/delmaler/images/$name").use { it.readAllBytes() }
         "data:$contentType;base64,${Base64.getEncoder().encodeToString(bytes)}"
     }
-    private val handlebars = Handlebars(ClassPathTemplateLoader("/soknad/"))
+    private val handlebars = Handlebars(
+        CompositeTemplateLoader(
+            ClassPathTemplateLoader("/soknad/"),
+            ClassPathTemplateLoader("/delmaler/"),
+        ),
+    )
         .registerHelper("iso_to_date", Helper<String> { date, _ ->
             date?.let { dateFormatter.format(LocalDate.parse(it, DateTimeFormatter.ISO_DATE)) } ?: ""
         })
