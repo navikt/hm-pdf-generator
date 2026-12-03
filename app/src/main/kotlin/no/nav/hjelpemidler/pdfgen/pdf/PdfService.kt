@@ -48,7 +48,7 @@ class PdfService {
             PdfRendererBuilder()
                 .usePDDocument(pdfDocument)
                 .useColorProfile(colorProfile)
-                .useFontFamily(sourceSans3)
+                .useFontFamily(sourceSans3, if (fontSubstitution) null else pdfDocument)
                 .useFontFamily(sourceSansPro, if (fontSubstitution) null else pdfDocument)
                 .useCacheStore(PdfRendererBuilder.CacheStore.PDF_FONT_METRICS, cacheStore)
                 .usePdfUaAccessibility(true)
