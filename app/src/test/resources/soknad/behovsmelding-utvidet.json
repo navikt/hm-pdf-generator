@@ -101,7 +101,12 @@
             "hmsArtNr": "200002",
             "navn": "Polstret håndtak til testkrykke",
             "antall": 1,
-            "opplysninger": [],
+            "opplysninger": [
+              {
+                "ledetekst": {"nb": "Tilpasning av håndtak"},
+                "innhold": [{"fritekst": "Håndtaket monteres på høyre krykke."}]
+              }
+            ],
             "saksbehandlingvarsel": [],
             "begrunnelse": "Personen får smerter i hendene ved langvarig bruk. Det polstrede håndtaket er prøvd ut og gir bedre støtte, slik at personen kan avlaste benet uten å miste grepet. Tilbehøret skal monteres før hjelpemiddelet leveres."
           }
