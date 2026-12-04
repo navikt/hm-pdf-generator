@@ -1,229 +1,142 @@
+{{> style bunntekst=id}}
 <style>
-
     @page {
         size: A4 portrait;
-        margin: 1cm 0.3cm 0.5cm;
-        padding-bottom: 1cm;
-
-        @bottom-left {
-            content: element(footer);
-        }
-    }
-
-    @page:first {
-        margin-top: 0;
-        @top-left {
-            content: element(header);
-        }
-    }
-
-    #footer {
-        position: running(footer);
-        font-size: 12px;
-        margin-top: -25px;
-        padding-left: 0.6cm;
-    }
-
-    .sidetall {
-        float: right;
-    }
-
-    #pagenumber:before {
-        content: counter(page);
-    }
-    #pagecount:before {
-        content: counter(pages)
     }
 
     #header {
-        background: #DADE99;
-        padding: 0cm 0.7cm;
-        margin-bottom: 0.5cm;
+        margin-bottom: 26pt;
     }
 
-    * {
-        font-family: "Source Sans Pro";
+    .navlogo {
+        margin-bottom: 32pt;
     }
 
-    html {
+    .navlogo svg {
+        display: block;
+        height: 16pt;
+        width: auto;
+    }
+
+    .title {
         margin: 0;
-        padding: 0;
-        border: 0;
-        font-size: 100%;
-        font: inherit;
-        vertical-align: baseline;
+    }
+
+    .contentBlock,
+    .field-group,
+    .pdlOppslag,
+    .info,
+    .section {
+        margin-bottom: 16pt;
+    }
+
+    .contentBlock {
+        page-break-inside: avoid;
+    }
+
+    .contentBlock > .contentBlock:last-child {
+        margin-bottom: 0;
+    }
+
+    .fixedWidthLabel {
+        width: 12em;
+        padding-right: 12pt;
+    }
+
+    td.alignRight {
+        text-align: right;
+    }
+
+    td.alignRight.fixedWidthLabel {
+        width: 1%;
+        padding-right: 0;
+        padding-left: 12pt;
+        white-space: nowrap;
+    }
+
+    .smallerInnerContentBlock {
+        padding-right: 12pt;
     }
 
     table {
-      border-collapse: collapse;
-      border-spacing: 0;
+        border-collapse: collapse;
+        border-spacing: 0;
+        width: 100%;
+    }
+
+    tr {
+        page-break-inside: avoid;
+    }
+
+    td,
+    th {
+        vertical-align: top;
+        text-align: left;
+        padding: 0;
+    }
+
+    .typo-undertittel {
+        font-size: 12pt;
+    }
+
+    .typo-element,
+    .typo-normal,
+    .section-content p {
+        margin: 0;
+    }
+
+    .typo-element {
+        font-weight: bold;
+    }
+
+    .typo-etikett-liten,
+    .typo-etikett-liten-no-text-transform {
+        font-size: 9pt;
+        line-height: 13pt;
+        margin: 0;
+    }
+
+    .typo-etikett-liten {
+        text-transform: uppercase;
+    }
+
+    ul,
+    ol {
+        margin: 6pt 0 16pt;
     }
 
     ul.listevisning {
         margin: 0;
-        padding: 0.5em 2em;
+        padding: 6pt 0 6pt 2em;
     }
 
-
-    .title {
-        display: inline-block;
-        position: absolute;
-        top: 12px;
-        left: 100px;
-        font-weight: 700;
-        font-style: normal;
-        font-size: 20px;
-        font-family: "Source Sans Pro";
+    hr {
+        border: 0;
+        border-top: 0.5pt solid #bcc2c9;
+        margin: 16pt 0;
     }
 
-    .navlogo {
-        display: inline-block;
-        padding-top: 15px;
-        padding-bottom: 12px;
-        margin-left: 3px;
-        width: 48px;
-    }
-
-    .container {
-        margin: 0cm 1.5cm;
-        height: 850px;
-    }
-
-      .contentBlock {
-        margin-bottom: 1.5em;
+    .komponentBlock {
+        border-left: 2pt solid #bcc2c9;
+        padding: 8pt 12pt;
+        margin: 8pt 0 16pt;
         page-break-inside: avoid;
-      }
-
-      .fixedWidthLabel {
-        width: 12em;
-      }
-
-      .innerContentBlock {
-        max-width: 600px;
-      }
-
-      .smallerInnerContentBlock {
-        padding-right: 100px;
-      }
-
-      .komponentBlock {
-        background: #F1F1F1;
-        padding: 1em;
-        margin-bottom: 1em;
-        page-break-inside: avoid;
-      }
-
-      .field-group {
-        margin-bottom: 1.5em;
-      }
-
-      table {
-        border-collapse: collapse;
-        border: 0;
-        margin: 0;
-        padding: 0;
-        width: 100%;
-      }
-
-      tr {
-        border: 0;
-        margin: 0;
-        padding: 0;
-      }
-
-      td {
-        vertical-align: top;
-        border: 0;
-        margin: 0;
-        padding: 0;
-      }
-
-      td.alignRight {
-        text-align: right;
-      }
-
-    .typo-innholdstittel {
-        margin: 0;
-        font-family: 'Source Sans Pro', Arial, sans-serif;
-        font-size: 2em;
-        line-height: 2.25em;
-        font-weight: 600;
     }
-
-    .typo-systemtittel {
-        margin: 0;
-        font-family: 'Source Sans Pro', Arial, sans-serif;
-        font-size: 1.5em;
-        line-height: 1.75em;
-        font-weight: 600;
-    }
-
-    .typo-undertittel {
-        margin: 0;
-        font-family: 'Source Sans Pro', Arial, sans-serif;
-        font-size: 1.25em;
-        line-height: 1.5625em;
-        font-weight: 600;
-    }
-
-    .typo-element {
-        margin: 0;
-        font-family: 'Source Sans Pro', Arial, sans-serif;
-        font-size: 1em;
-        line-height: 1.375em;
-        font-weight: 600;
-    }
-
-    .typo-normal {
-        margin: 0;
-        font-family: 'Source Sans Pro', Arial, sans-serif;
-        font-size: 1em;
-        line-height: 1.375em;
-        font-weight: 400;
-    }
-
-    .typo-etikett-liten {
-        margin: 0;
-        font-family: 'Source Sans Pro', Arial, sans-serif;
-        font-size: 0.875em;
-        line-height: 1.25em;
-        font-weight: 400;
-        text-transform: uppercase;
-    }
-
-    .typo-etikett-liten-no-text-transform {
-        margin: 0;
-        font-family: 'Source Sans Pro', Arial, sans-serif;
-        font-size: 0.875em;
-        line-height: 1.25em;
-        font-weight: 400;
-    }
-
-    .tlbhr-antall {
-        white-space: nowrap;
-    }
-
-     .pdlOppslag {
-        background: #ecefcc;
-        padding: 1em;
-        margin-left: -1em;
-        margin-bottom: 1em;
-     }
 
     .pdlOppslagInfo {
-        display: inline-block;
-        text-align: right;
-        float: right;
-    }
-
-    .pdlOppslagInfo > p {
-        margin-left: 32px;
+        margin-top: 8pt;
     }
 
     .pdlOppslagInfo > img {
         float: left;
-        width: 22px;
-        height: 22px;
+        width: 13pt;
+        height: 13pt;
+    }
+
+    .pdlOppslagInfo > p {
+        margin-left: 20pt;
+        font-size: 9pt;
+        line-height: 13pt;
     }
 
     .chip > p {
@@ -231,140 +144,91 @@
     }
 
     .chip > p.typo-normal {
-        min-width: 24px;
-        min-height: 24px;
-        text-align: center;
-        padding: 1px;
-        border-radius: 50%;
-        display: inline-block;
-        background-color: #c6c2bf;
+        margin-left: 6pt;
     }
 
     .rank1 > p.typo-normal {
-        background-color: #9bd0b0;
         font-weight: bold;
     }
 
-    .clearfix:after {
-        content: "";
-        display: table;
-        clear: both;
-    }
-
-    .info {
-        margin-bottom: 15px;
+    .tlbhr-antall {
+        white-space: nowrap;
     }
 
     .info > div {
-        float: right;
+        text-align: right;
     }
 
     .info > div h2 {
+        font-size: 11pt;
         margin: 0;
-        font-size: 18px;
-    }
-
-    .section {
-        margin-bottom: 15px;
     }
 
     .section-header {
-        background: #DADE99;
-    }
-
-    .section-inner {
-        padding: 10px;
-        padding-bottom: 5px;
+        border-bottom: 0.5pt solid #bcc2c9;
+        margin-bottom: 8pt;
+        page-break-after: avoid;
     }
 
     .section-content {
-        margin-bottom: 6px;
+        margin-bottom: 6pt;
     }
 
-    .section-header h2 {
+    .section-content h3 {
+        font-size: 11pt;
         margin: 0;
-        padding: 8px;
-        font-size: 18px;
-    }
-
-    .section-content h3,
-    .section-content p {
-        padding: 0;
-        margin: 0 0 5px 0;
     }
 
     table.fixed-table {
-        table-layout: fixed
+        table-layout: fixed;
     }
 
     .alert {
-        padding: 12px 0;
-    }
-
-    .alert img.info-circle {
-        width: 20px;
-        height: 20px;
-        float: left;
-    }
-
-    .alert img.info-icon-small {
-        width: 18px;
-        height: 18px;
-        float: left;
-    }
-
-    .alert img.warning-icon {
-        width: 24px;
-        height: 24px;
-        float: left;
-    }
-
-    .toalettmaal-bilde-anker {
         position: relative;
-        height: 0;
-        margin-right: -50px;
+        padding: 8pt 0;
     }
 
-    img.toalettmaal-bilde {
+    .alert img.info-circle,
+    .alert img.info-icon-small,
+    .alert img.warning-icon {
+        width: 14pt;
+        height: 14pt;
         position: absolute;
-        top: 0;
-        right: 0;
-        width: 200px;
+        left: 0;
+        top: 8pt;
     }
 
-    .alert .info-tekst {
-        display: inline-block;
-        overflow: hidden;
-        margin-left: 10px;
-    }
-
+    .alert .info-tekst,
     .alert .info-tekst-small {
-        display: inline-block;
-        margin-left: 4px;
-        vertical-align: middle;
+        margin-left: 22pt;
     }
 
-    .alert.info {
-        background-color: rgb(216 249 255);
-        border-color: rgb(54 141 168);
-        border: 1px solid;
-        border-radius: 4px;
-        margin-left: -1em;
-        margin-bottom: 1em;
-        padding: 1em;
+    .alert.info,
+    .alert.warning {
+        border-left: 2pt solid #bcc2c9;
+        margin-bottom: 16pt;
+        padding: 8pt 12pt;
+        page-break-inside: avoid;
     }
 
     .alert.warning {
-        background-color: #ffeccc;
-        border-color: #c77300;
-        border: 1px solid;
-        border-radius: 4px;
-        margin-left: -1em;
-        margin-bottom: 1em;
-        padding: 1em;
+        border-left-color: #c77300;
     }
 
-    .alert.in-bounds {
-        margin-left: 0;
+    .alert.info img,
+    .alert.warning img {
+        left: 12pt;
+    }
+
+    .toalettmaal-bilde-anker {
+        float: right;
+        width: 120pt;
+        margin: 0 0 12pt 12pt;
+    }
+
+    img.toalettmaal-bilde {
+        display: block;
+        width: 120pt;
+        margin-bottom: 8pt;
     }
 </style>

@@ -3,13 +3,10 @@
     <meta charset='UTF-8' />
     <title>Tilskudd ved kjøp av briller til barn via optiker</title>
     {{> partials/style}}
-    <style>
-      body { line-height: 1.1; }
-    </style>
   </head>
   <body>
     <div id='header'>
-      <img class='navlogo' src='{{image "Navlogo.png"}}' />
+      <div class='navlogo'>{{> nav-logo}}</div>
       <h1 class='title'>Tilskudd ved kjøp av briller til barn via optiker</h1>
     </div>
     <div class='container'>
@@ -39,15 +36,18 @@
           <h2>Barn</h2>
         </div>
         <div class='section-inner'>
-          <div class='section-content'>
-            <h3>Navn</h3>
-            <p>{{brukersNavn}}</p>
-          </div>
-
-          <div class='section-content'>
-            <h3>Fødselsnummer</h3>
-            <p>{{fnr}}</p>
-          </div>
+          <table>
+            <tbody>
+              <tr>
+                <th scope='row' class='fixedWidthLabel'>Navn</th>
+                <td>{{brukersNavn}}</td>
+              </tr>
+              <tr>
+                <th scope='row' class='fixedWidthLabel'>Fødselsnummer</th>
+                <td>{{fnr}}</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
@@ -106,15 +106,18 @@
           <h2>Brille</h2>
         </div>
         <div class='section-inner'>
-          <div class='section-content'>
-            <h3>Bestillingsdato</h3>
-            <p>{{bestillingsdato}}</p>
-          </div>
-
-          <div class='section-content'>
-            <h3>Bestillingsreferanse</h3>
-            <p>{{bestillingsreferanse}}</p>
-          </div>
+          <table>
+            <tbody>
+              <tr>
+                <th scope='row' class='fixedWidthLabel'>Bestillingsdato</th>
+                <td>{{bestillingsdato}}</td>
+              </tr>
+              <tr>
+                <th scope='row' class='fixedWidthLabel'>Bestillingsreferanse</th>
+                <td>{{bestillingsreferanse}}</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 

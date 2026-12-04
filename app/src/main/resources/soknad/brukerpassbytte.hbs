@@ -10,7 +10,7 @@
 
   <body>
     <div id='header'>
-      <img class='navlogo' src='{{image "Navlogo.png"}}' />
+      <div class='navlogo'>{{> nav-logo}}</div>
       <h1 class='title'>Bytte av hjelpemidler</h1>
     </div>
     <div class='container'>
@@ -34,7 +34,7 @@
           </div>
 
           <div class='alert info'>
-            <img src='{{image "information-circle.png"}}' class='info-circle' />
+            <img src='{{image "information-circle.png"}}' alt="Information" class='info-circle' />
             <p class='typo-element info-tekst'>Brukerpass</p>
             <p class='info-tekst'>
               {{navn.fornavn}} {{navn.etternavn}}
@@ -76,7 +76,7 @@
                 <tr>
                   <td colspan='2'>
                     <div class='pdlOppslagInfo'>
-                      <img src='{{image "information-circle.png"}}' />
+                      <img src='{{image "information-circle.png"}}' alt="Information" />
                       <p class='typo-normal'>Opplysninger fra folkeregisteret</p>
                     </div>
                   </td>
@@ -85,9 +85,7 @@
             </div>
           </div>
         </div>
-        <div class='contentBlock'>
-          <h2 class='typo-systemtittel'>Hjelpemidler</h2>
-        </div>
+        <h2 class='typo-systemtittel'>Hjelpemidler</h2>
 
         <div class='contentBlock'>
           <table>
@@ -144,9 +142,7 @@
 
         <hr />
 
-        <div class='contentBlock'>
-          <h2 class='typo-systemtittel'>Levering</h2>
-        </div>
+        <h2 class='typo-systemtittel'>Levering</h2>
 
         <div class='contentBlock'>
           <table>
@@ -188,14 +184,6 @@
         </div>
       </div>
     </div>
-    <div id='footer'>
-      <span class='soknadsid'>{{id}}</span>
-      <span class='sidetall'>side
-        <span id='pagenumber'></span>
-        av
-        <span id='pagecount'></span></span>
-    </div>
-
   </body>
 
 </html>

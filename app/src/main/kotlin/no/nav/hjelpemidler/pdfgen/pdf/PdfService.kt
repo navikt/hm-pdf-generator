@@ -48,8 +48,11 @@ class PdfService {
             PdfRendererBuilder()
                 .usePDDocument(pdfDocument)
                 .useColorProfile(colorProfile)
-                .useFontFamily(sourceSans3)
+                .useFontFamily(sourceSans3, if (fontSubstitution) null else pdfDocument)
                 .useFontFamily(sourceSansPro, if (fontSubstitution) null else pdfDocument)
+                .apply {
+                    if (!fontSubstitution) useFontFamily(sourceSans3Semibold, pdfDocument)
+                }
                 .useCacheStore(PdfRendererBuilder.CacheStore.PDF_FONT_METRICS, cacheStore)
                 .usePdfUaAccessibility(true)
                 .usePdfAConformance(PdfRendererBuilder.PdfAConformance.PDFA_2_A)
@@ -143,5 +146,10 @@ class PdfService {
         bold("SourceSansPro-Bold.ttf")
         italic("SourceSansPro-It.ttf")
         boldItalic("SourceSansPro-BoldIt.ttf")
+    }
+
+    private val sourceSans3Semibold = fontFamily(name = "Source Sans 3 Semibold", location = "/fonts/source-sans-3") {
+        normal("SourceSans3-Semibold.ttf")
+        italic("SourceSans3-SemiboldIt.ttf")
     }
 }
