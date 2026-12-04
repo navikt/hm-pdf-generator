@@ -11,7 +11,7 @@ class PdfServiceTest {
     fun `fonts without substitution preserve ligature text in all font styles and repeated renders`() {
         val pdfService = PdfService()
         val expected = "Hoftestøtter bekrefter kaffe fisk flaske"
-        for (fontFamily in listOf("Source Sans Pro", "Source Sans 3")) {
+        for (fontFamily in listOf("Source Sans Pro", "Source Sans 3", "Source Sans 3 Semibold")) {
             val html = """
                 <html><head><style>body { font-family: '$fontFamily'; }</style></head>
                 <body><p>$expected</p><p><b>$expected</b></p><p><i>$expected</i></p>
