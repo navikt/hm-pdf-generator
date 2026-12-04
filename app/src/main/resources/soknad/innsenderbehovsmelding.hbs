@@ -81,7 +81,7 @@
                             <td class="registry-note">
                                 {{#eq bruker.kilde "PDL"}}
                                 <div class="alert">
-                                    <img src="{{ image "info-icon.hbs" }}" class="info-icon-small" alt="" />
+                                    <img src="{{ image "information-square-fill.hbs" }}" class="info-icon-small" alt="" />
                                     <p class="typo-etikett-liten-no-text-transform info-tekst-small">Navn er hentet fra Folkeregisteret</p>
                                 </div>
                                 {{/eq}}
@@ -989,20 +989,6 @@
             <div class="innerContentBlock">
                 {{#eq bruker.signaturtype "FULLMAKT"}}
                 <h2 class="typo-systemtittel">Fullmakt og vilkår</h2>
-                <div class="contentBlock">
-                    <p class="typo-element">Fullmakt til å søke på vegne av {{bruker.navn.fornavn}} {{bruker.navn.etternavn}}</p>
-                    <ul>
-                        <li>
-                            <p class="typo-normal">{{bruker.navn.fornavn}} {{bruker.navn.etternavn}} har signert en fullmakt på at jeg fyller ut og begrunner søknad om hjelpemidler på sine vegne.</p>
-                        </li>
-                        <li>
-                            <p class="typo-normal">{{bruker.navn.fornavn}} {{bruker.navn.etternavn}} er kjent med hvilke hjelpemidler det søkes om og er informert om sine rettigheter og plikter.</p>
-                        </li>
-                        <li>
-                            <p class="typo-normal">Fullmakten er arkivert i kommunens arkiv og kan vises frem på forespørsel fra Nav Hjelpemiddelsentral.</p>
-                        </li>
-                    </ul>
-                </div>
                 {{/eq}}
                 {{#eq bruker.signaturtype "IKKE_INNHENTET_FORDI_BYTTE"}}
                 <div class="contentBlock">
@@ -1043,14 +1029,12 @@
                 {{/eq}}
                 <div class="contentBlock">
                     <p class="typo-element">
-                        {{#innsender.rolle}}
-                            {{#eq . "FORMIDLER"}}
-                                Formidler har vurdert at følgende gjelder for {{bruker.navn.fornavn}} {{bruker.navn.etternavn}}
-                            {{/eq}}
-                            {{#eq . "BESTILLER"}}
-                                Bestiller har vurdert at følgende gjelder for {{bruker.navn.fornavn}} {{bruker.navn.etternavn}}
-                            {{/eq}}                    
-                        {{/innsender.rolle}}
+                        {{#eq innsender.rolle "FORMIDLER"}}
+                            Formidler har vurdert at følgende gjelder for {{bruker.navn.fornavn}} {{bruker.navn.etternavn}}
+                        {{/eq}}
+                        {{#eq innsender.rolle "BESTILLER"}}
+                            Bestiller har vurdert at følgende gjelder for {{bruker.navn.fornavn}} {{bruker.navn.etternavn}}
+                        {{/eq}}
                     </p>
                     <ul>
                         {{#each brukersituasjon.vilkår as |vilkår|}}
@@ -1060,6 +1044,22 @@
                         {{/each}}
                     </ul>
                 </div>
+                {{#eq bruker.signaturtype "FULLMAKT"}}
+                <div class="contentBlock">
+                    <p class="typo-element">Fullmakt til å søke på vegne av {{bruker.navn.fornavn}} {{bruker.navn.etternavn}}</p>
+                    <ul>
+                        <li>
+                            <p class="typo-normal">{{bruker.navn.fornavn}} {{bruker.navn.etternavn}} har signert en fullmakt på at jeg fyller ut og begrunner søknad om hjelpemidler på sine vegne.</p>
+                        </li>
+                        <li>
+                            <p class="typo-normal">{{bruker.navn.fornavn}} {{bruker.navn.etternavn}} er kjent med hvilke hjelpemidler det søkes om og er informert om sine rettigheter og plikter.</p>
+                        </li>
+                        <li>
+                            <p class="typo-normal">Fullmakten er arkivert i kommunens arkiv og kan vises frem på forespørsel fra Nav Hjelpemiddelsentral.</p>
+                        </li>
+                    </ul>
+                </div>
+                {{/eq}}
                 <div class="contentBlock">
                     <h2 class="typo-systemtittel">Informasjon om rettigheter og plikter</h2>
                     <p class="typo-normal">På nav.no kan du lese om hjelpemiddelmottakeres rettigheter og plikter og hvordan Nav behandler personopplysninger. På lovdata.no kan du lese om hvilke vilkår som må være oppfylt for å få rett til hjelpemidler i folketrygdloven §10-5, §10-6 og §10-7.</p>
