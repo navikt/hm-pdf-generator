@@ -30,6 +30,7 @@ import no.nav.hjelpemidler.pdfgen.template.SoknadTemplateService
 import no.nav.hjelpemidler.serialization.jackson.jsonMapper
 import org.apache.pdfbox.Loader
 import org.apache.pdfbox.pdmodel.PDDocument
+import org.apache.pdfbox.rendering.PDFRenderer
 import org.apache.pdfbox.text.PDFTextStripper
 import org.apache.pdfbox.text.TextPosition
 import org.jsoup.Jsoup
@@ -39,6 +40,7 @@ import tools.jackson.module.kotlin.readValue
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.concurrent.ConcurrentLinkedQueue
+import javax.imageio.ImageIO
 import kotlin.math.abs
 import kotlin.test.Test
 
@@ -293,7 +295,7 @@ class PdfApiTest {
                 }
             }
             text shouldContain "Totalt: 9 stk. inkl. tilbehør"
-            text shouldContain "Innbyggers funksjon"
+            text shouldContain "Personens funksjon"
             val positions = tekstplasseringer(pdf)
             val title = finnTekst(positions, "Søknad om hjelpemidler")
             abs(title.posisjon.fontSize - 22.0) shouldBeLessThanOrEqual 0.05
