@@ -347,6 +347,18 @@ class PdfApiTest {
             abs(product.posisjon.fontSize - 10.0) shouldBeLessThanOrEqual 0.05
             product.posisjon.font.name shouldContain "Semibold"
             kontrollerArtikkelavstand(positions, "100001", "Testkrakk med regulerbar sittehøyde")
+            for ((number, name) in listOf(
+                "200001" to "Ispigg til testkrykke",
+                "200002" to "Polstret håndtak til testkrykke",
+                "300001" to "Armlene til eksisterende arbeidsstol",
+                "300002" to "Benstøtte til eksisterende arbeidsstol",
+            )) {
+                kontrollerArtikkelavstand(positions, number, name)
+            }
+            for (text in listOf("Tilpasning av håndtak", "Håndtaket monteres på høyre krykke.")) {
+                abs(finnTekst(positions, text).posisjon.fontSize - product.posisjon.fontSize)
+                    .toDouble() shouldBeLessThanOrEqual 0.01
+            }
             val quantity = finnTekst(positions, "1 stk.")
             quantity.side shouldBe product.side
             abs(quantity.posisjon.yDirAdj - product.posisjon.yDirAdj).toDouble() shouldBeLessThanOrEqual 0.5
@@ -509,6 +521,10 @@ class PdfApiTest {
         withClue("Article spacing for $number, $name") {
             val article = finnTekst(positions, number)
             val product = finnTekst(positions, name)
+            for (position in listOf(article.posisjon, product.posisjon)) {
+                abs(position.fontSize - 10.0) shouldBeLessThanOrEqual 0.05
+                position.font.name shouldContain "Semibold"
+            }
             product.side shouldBe article.side
             abs(product.posisjon.yDirAdj - article.posisjon.yDirAdj).toDouble() shouldBeLessThanOrEqual 0.5
             val numberWidth = article.posisjon.font.getStringWidth(number) / 1000 * article.posisjon.fontSize
