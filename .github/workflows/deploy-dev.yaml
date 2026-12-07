@@ -9,7 +9,7 @@ on:
       - "CODEOWNERS"
     branches:
       - main
-      - update_template_design
+      - template-smaafix
 
 jobs:
   build:

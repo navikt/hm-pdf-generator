@@ -16,6 +16,7 @@ class SoknadTemplateService {
         "Navlogo.png",
         "info-icon.png",
         "info-icon.hbs",
+        "information-square-fill.hbs",
         "information-circle.png",
         "warning-icon.hbs",
         "wc-maal-gulvmontert.png",

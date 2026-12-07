@@ -1,5 +1,6 @@
 package no.nav.hjelpemidler.pdfgen.template
 
+import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.string.shouldNotContain
@@ -42,9 +43,10 @@ class SoknadTemplateServiceTest {
     @Test
     fun `shared SVG partials are embedded with the correct image type`() {
         val html = service.html("innsenderbehovsmelding", data("behovsmelding"))
-        for (name in listOf("info-icon", "warning-icon")) {
+        val sources = Jsoup.parse(html).select("img").map { it.attr("src") }
+        for (name in listOf("warning-icon", "information-square-fill")) {
             val bytes = javaClass.inputStream("/delmaler/images/$name.hbs").use { it.readAllBytes() }
-            html shouldContain "data:image/svg+xml;base64,${Base64.getEncoder().encodeToString(bytes)}"
+            sources shouldContain "data:image/svg+xml;base64,${Base64.getEncoder().encodeToString(bytes)}"
         }
     }
 
