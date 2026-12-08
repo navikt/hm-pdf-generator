@@ -1,6 +1,6 @@
 # Vi treng meir tid for å behandle søknaden din om hjelpemiddel
 
-Vi fekk søknaden din om hjelpemiddel {{formaterDato mottattDato}}. Vi skriv til deg fordi det vil ta lenger enn 1 månad
+Vi fekk søknaden din om hjelpemiddel {{formaterDato mottattDato}}. Vi skriv til deg fordi det kan ta lenger enn 1 månad
 å behandle saka di.
 {{årsak}}
 
