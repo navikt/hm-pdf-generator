@@ -220,15 +220,20 @@
         left: 12pt;
     }
 
-    .toalettmaal-bilde-anker {
-        float: right;
-        width: 120pt;
-        margin: 0 0 12pt 12pt;
+    .toalettmaal-layout {
+        position: relative;
+    }
+
+    .toalettmaal-layout.med-bilde {
+        padding-right: 135pt;
+        min-height: 145pt;
+        page-break-inside: avoid;
     }
 
     img.toalettmaal-bilde {
-        display: block;
+        position: absolute;
+        top: 0;
+        right: 0;
         width: 120pt;
-        margin-bottom: 8pt;
     }
 </style>

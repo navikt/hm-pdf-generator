@@ -480,21 +480,18 @@
                     </tr>                    
                 </table>
                 
+                <div class="toalettmaal-layout{{#filter pk.opplysninger "key.id" "SPYL_OG_TØRKEFUNKSJON_AVSTAND_VEGG_TIL_PORSELENSKANT"}} med-bilde{{/filter}}{{#filter pk.opplysninger "key.id" "SPYL_OG_TØRKEFUNKSJON_AVSTAND_SISTERNE_TIL_PORSELENSKANT"}} med-bilde{{/filter}}">
+                {{!-- Illustrasjon av toalettmålene plasseres til høyre for målene --}}
+                {{#filter pk.opplysninger "key.id" "SPYL_OG_TØRKEFUNKSJON_AVSTAND_VEGG_TIL_PORSELENSKANT"}}
+                <img src="{{ image "wc-maal-veggmontert.png" }}" class="toalettmaal-bilde" alt="Illustrasjon av veggmontert WC sett ovenfra, med mål A, B, C og D" />
+                {{/filter}}
+                {{#filter pk.opplysninger "key.id" "SPYL_OG_TØRKEFUNKSJON_AVSTAND_SISTERNE_TIL_PORSELENSKANT"}}
+                <img src="{{ image "wc-maal-gulvmontert.png" }}" class="toalettmaal-bilde" alt="Illustrasjon av gulvmontert WC sett fra siden, med mål A, C, E og F" />
+                {{/filter}}
                 <table class="innerContentBlock">
                     {{#each opplysninger as |opplysning|}}
                     <tr>
                         <td style="padding-top: 0.5em" colspan="3">
-                            {{!-- Illustrasjon av toalettmålene plasseres til høyre for målene --}}
-                            {{#eq opplysning.key.id "SPYL_OG_TØRKEFUNKSJON_TOALETT_LENGDE"}}
-                            <div class="toalettmaal-bilde-anker">
-                                {{#filter pk.opplysninger "key.id" "SPYL_OG_TØRKEFUNKSJON_AVSTAND_VEGG_TIL_PORSELENSKANT"}}
-                                <img src="{{ image "wc-maal-veggmontert.png" }}" class="toalettmaal-bilde" alt="Illustrasjon av veggmontert WC sett ovenfra, med mål A, B, C og D" />
-                                {{/filter}}
-                                {{#filter pk.opplysninger "key.id" "SPYL_OG_TØRKEFUNKSJON_AVSTAND_SISTERNE_TIL_PORSELENSKANT"}}
-                                <img src="{{ image "wc-maal-gulvmontert.png" }}" class="toalettmaal-bilde" alt="Illustrasjon av gulvmontert WC sett fra siden, med mål A, C, E og F" />
-                                {{/filter}}
-                            </div>
-                            {{/eq}}
                             <p class="typo-normal"><strong>{{opplysning.ledetekst.nb}}</strong></p>
                             {{#eq opplysning.innholdstype "TEKST"}}
                                     <p class="typo-normal">
@@ -550,6 +547,7 @@
                     </tr>
                     {{/each}}
                 </table>
+                </div>
                 {{# if pk.hjelpemidler }}
                 <table>
                     <tr>
